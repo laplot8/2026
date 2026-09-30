@@ -1,0 +1,39 @@
+{
+  "name": "2026",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "node scripts/check-release.mjs && next build --turbopack && node scripts/check-release.mjs --built",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:e2e": "playwright test",
+    "check:release": "node scripts/check-release.mjs",
+    "build:release": "node scripts/check-release.mjs --production && npm run build",
+    "test:preview": "playwright test --config playwright.preview.config.ts",
+    "test:config": "node --test tests/config.test.mjs",
+    "test:hosting": "playwright test --config playwright.hosting.config.ts"
+  },
+  "dependencies": {
+    "@vercel/analytics": "2.0.1",
+    "next": "16.3.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
+    "@playwright/test": "1.63.0",
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "16.3.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "6.0.3"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

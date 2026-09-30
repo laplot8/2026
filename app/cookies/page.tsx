@@ -1,0 +1,8 @@
+import { LegalPage } from "@/components/legal/LegalPage";
+import { pageMetadata } from "@/lib/site";
+import { storageCategories } from "@/lib/privacy";
+export const metadata = pageMetadata("Cookies & storage", "The cookies, temporary preferences and optional aggregate analytics used by For Kiran.", "/cookies");
+export default function Page() { return <LegalPage title="Cookies & storage" intro="The application sets no cookies and uses no localStorage or sessionStorage. Its interactive preferences last only for the current page.">
+<section><h2>Current inventory</h2><table><caption className="sr-only">Storage categories and current use</caption><thead><tr><th scope="col">Category</th><th scope="col">Current use</th></tr></thead><tbody>{storageCategories.map(category => <tr key={category.name}><th scope="row">{category.name}</th><td>{category.status}<br /><span className="muted">{category.purpose}</span></td></tr>)}</tbody></table></section>
+<section><h2>Your controls</h2><p>Countdown pause, motion and orb controls modify temporary page memory only. Reloading resets them. Your browser may cache fonts and other assets; ordinary browser caching is separate from application storage.</p><p>Where enabled, Vercel Web Analytics processes aggregate page-view data without tracking cookies. Do Not Track and Global Privacy Control prevent the analytics component from loading. See <a href="/privacy">Privacy</a> for data types and provider details.</p><p>There are no optional cookie categories to accept, so no cookie-consent banner is displayed. Any future feature that needs consent must add appropriate choices before it starts collecting data.</p></section>
+</LegalPage>; }

@@ -1,0 +1,26 @@
+/* Shared, static optical treatment. Refraction is an impression, not a blur animation. */
+.liquid-glass {
+  --glass-highlight: #fff2d427;
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #c5cbd02e;
+  border-top-color: #eee3c15e;
+  background: linear-gradient(135deg, #fff9e90d, transparent 46%), #101b2eeb;
+  box-shadow: inset 0 1px 0 #ffffff12, inset 0 -1px 0 #00000025, 0 8px 30px #00000012;
+}
+.liquid-glass::before {
+  content: ""; position: absolute; pointer-events: none; z-index: -1;
+  inset: 0; border-radius: inherit;
+  background: radial-gradient(ellipse at 8% 0%, var(--glass-highlight), transparent 54%);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .liquid-glass { background-color: #101b2ecf; backdrop-filter: blur(var(--glass-blur)) saturate(115%); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass { background-color: #101b2e; backdrop-filter: none; }
+}
+@media (forced-colors: active) {
+  .liquid-glass { background: Canvas; color: CanvasText; border: 1px solid CanvasText; }
+  .liquid-glass::before { display: none; }
+}
+.legal-header a { border: 1px solid var(--border); border-radius: var(--radius-pill); padding: .25rem 1.1rem; background: linear-gradient(135deg, #ffffff09, #ffffff02); }

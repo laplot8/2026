@@ -1,0 +1,18 @@
+:root {
+  --midnight: #080e1b; --night-surface: #101b2e; --near-black: #060a12;
+  --ivory: #f4eee3; --ink: #242b35; --gold: #c7b38b; --gold-ink: #74603d;
+  --muted: #afb4c0; --muted-ink: #5b616b;
+  --blush: #eadcd7; --lavender: #cac6dc; --celestial: #8fa9c5;
+  --surface-light: #eee6da; --border: #ffffff24; --border-light: #242b352b;
+  --glass-opacity: .06; --glass-blur: 12px;
+  --space-1: .5rem; --space-2: 1rem; --space-3: 1.5rem; --space-4: 2rem; --space-6: 3rem;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --content-wide: 76rem; --content-prose: 42rem;
+  --section-space: clamp(4.5rem, 9vw, 8rem);
+  --radius-small: .25rem; --radius-pill: 999px;
+  --shadow-soft: 0 1rem 3rem #00000014;
+  --duration-fast: 160ms; --duration-scene: 700ms; --ease-scene: cubic-bezier(.2,.7,.2,1);
+  --z-decoration: 0; --z-content: 1; --z-overlay: 10; --z-focus: 100;
+  --text-small: .8125rem; --text-body: clamp(1rem, .94rem + .24vw, 1.125rem);
+  --text-heading: clamp(2.3rem, 1.5rem + 3.2vw, 4.6rem);
+}
