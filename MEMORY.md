@@ -53,6 +53,9 @@ Run `npm run dev`, then open these relative URLs on localhost (default port 3000
 | Before | `/?preview=before` | T minus one day |
 | Birthday arrived | `/?preview=birthday` | T |
 | Thirty minutes remain | `/?preview=half-hour` | T plus 30 minutes |
+| Morning (11 AM) | `/?preview=11-am` | T plus 11 hours |
+| Afternoon (2:30 PM) | `/?preview=2-30-pm` | T plus 14.5 hours |
+| Night (10 PM) | `/?preview=10-pm` | T plus 22 hours |
 | Unlocked door | `/?preview=unlocked#private-chapter` | U plus one second |
 | Birthday animation | `/?preview=birthday-transition` | T minus five seconds |
 | Unlock animation | `/?preview=unlock-transition#private-chapter` | U minus five seconds |
