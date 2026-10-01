@@ -17,25 +17,29 @@ export function TimeProvider({ children }: { children: React.ReactNode }) {
       if (simulated !== null) { offset = simulated - Date.now(); preview = true; }
     }
     let previous: number | null = null;
-    let birthday = false, unlocked = false, announcement = "";
-    const seen = new Set<string>();
+    let birthdayUntil: number | null = null;
+    let unlockUntil: number | null = null;
+    let announcement = "";
     let timer: ReturnType<typeof setTimeout>;
     const tick = () => {
       clearTimeout(timer);
       const now = Date.now() + offset;
       const phase = timePhase(now);
-      if (previous !== null && timePhase(previous) !== phase) {
+      if (previous === null) {
+        if (now >= TARGET_TIME && now < TARGET_TIME + 86400000 && !document.hidden && inView("top")) birthdayUntil = now + 3000;
+        if (now >= UNLOCK_TIME && now < UNLOCK_TIME + 86400000 && !document.hidden && inView("private-chapter")) unlockUntil = now + 2000;
+      } else if (timePhase(previous) !== phase) {
         announcement = phase === "BIRTHDAY_LOCKED" ? "The moment is here. Happy Birthday, Kiran. A private chapter is still waiting."
           : phase === "UNLOCKED" ? "The next chapter is open. The time lock has ended. Login is not connected yet." : "";
         const continuous = now - previous >= 0 && now - previous <= 2000 && !document.hidden;
-        if (previous < TARGET_TIME && now >= TARGET_TIME && !seen.has("birthday")) birthday = continuous && inView("top");
-        if (previous < UNLOCK_TIME && now >= UNLOCK_TIME && !seen.has("unlock")) unlocked = continuous && inView("private-chapter");
+        if (previous < TARGET_TIME && now >= TARGET_TIME && continuous && inView("top")) birthdayUntil = now + 3000;
+        if (previous < UNLOCK_TIME && now >= UNLOCK_TIME && continuous && inView("private-chapter")) unlockUntil = now + 2000;
       }
-      if (now >= TARGET_TIME) seen.add("birthday");
-      if (now >= UNLOCK_TIME) seen.add("unlock");
       previous = now;
-      setClock({ now, phase, birthday: birthday && now < TARGET_TIME + 3000, unlocked: unlocked && now < UNLOCK_TIME + 2000, preview, announcement });
-      if (!document.hidden && (now < UNLOCK_TIME || (unlocked && now < UNLOCK_TIME + 2000))) timer = setTimeout(tick, 1000 - now % 1000);
+      const isBirthday = birthdayUntil !== null && now < birthdayUntil;
+      const isUnlocked = unlockUntil !== null && now < unlockUntil;
+      setClock({ now, phase, birthday: isBirthday, unlocked: isUnlocked, preview, announcement });
+      if (!document.hidden && (now < UNLOCK_TIME || isBirthday || isUnlocked)) timer = setTimeout(tick, 1000 - now % 1000);
     };
     const visibility = () => { clearTimeout(timer); if (!document.hidden) tick(); };
     timer = setTimeout(tick, 0);

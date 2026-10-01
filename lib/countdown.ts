@@ -15,6 +15,9 @@ export function previewTimestamp(preset: string | null): number | null {
     case "before": return TARGET_TIME - 86400000;
     case "birthday": return TARGET_TIME;
     case "half-hour": return TARGET_TIME + 1800000;
+    case "11-am": return TARGET_TIME + 11 * 60 * 60 * 1000; // 11:00 AM
+    case "2-30-pm": return TARGET_TIME + 14.5 * 60 * 60 * 1000; // 2:30 PM
+    case "10-pm": return TARGET_TIME + 22 * 60 * 60 * 1000; // 10:00 PM
     case "unlocked": return UNLOCK_TIME + 1000;
     case "birthday-transition": return TARGET_TIME - 5000;
     case "unlock-transition": return UNLOCK_TIME - 5000;
