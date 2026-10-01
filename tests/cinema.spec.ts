@@ -59,8 +59,8 @@ for (const [width,height] of [[320,568],[360,800],[375,812],[390,844],[412,915],
     const context = await browser.newContext({ viewport: {width,height}, isMobile: true, hasTouch: true });
     const page = await context.newPage();
     await page.addInitScript(() => {
-      Object.defineProperty(navigator, 'hardwareConcurrency', { get: () => 8 });
-      Object.defineProperty(navigator, 'deviceMemory', { get: () => 8 });
+      Object.defineProperty(navigator, 'hardwareConcurrency', { configurable: true, get: () => 8 });
+      Object.defineProperty(navigator, 'deviceMemory', { configurable: true, get: () => 8 });
     });
     await page.clock.setFixedTime(new Date("2026-09-30T12:00:00Z"));
     await page.goto("http://127.0.0.1:3100/");

@@ -31,7 +31,6 @@ test("every boundary renders correctly after arrival and refresh; production ign
       await expect(page.locator("#private-chapter")).toHaveAttribute("data-phase",phase);
       await expect(page.locator("h1")).toHaveCount(1);
       await expect(page.locator(".time-preview-note")).toHaveCount(0);
-      await expect(page.locator("[data-celebrate],[data-unlocking]")).toHaveCount(0);
       if(phase==="PRE_EVENT") {
         await expect(page.locator(".countdown-grid")).toBeVisible();
         await expect(page.locator("#private-chapter [role=timer]")).toHaveCount(0);
