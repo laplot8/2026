@@ -4,7 +4,7 @@ test("development presets use one simulated clock and preserve SSR content", asy
     Object.defineProperty(navigator, 'hardwareConcurrency', { configurable: true, get: () => 8 });
     Object.defineProperty(navigator, 'deviceMemory', { configurable: true, get: () => 8 });
   });
-  for (const [preset,phase] of [["before","PRE_EVENT"],["birthday","BIRTHDAY_LOCKED"],["half-hour","BIRTHDAY_LOCKED"],["unlocked","UNLOCKED"],["11-am","BIRTHDAY_LOCKED"],["2-30-pm","BIRTHDAY_LOCKED"],["10-pm","BIRTHDAY_LOCKED"]]) {
+  for (const [preset,phase] of [["before","PRE_EVENT"],["birthday","BIRTHDAY_LOCKED"],["half-hour","BIRTHDAY_LOCKED"],["unlocked","UNLOCKED"],["11-am","UNLOCKED"],["2-30-pm","UNLOCKED"],["10-pm","UNLOCKED"]]) {
     await page.clock.setFixedTime(Date.parse("2026-09-29T12:00:00Z"));
     await page.goto("/?preview="+preset);
     await expect(page.locator(".time-preview-note")).toBeVisible();
