@@ -42,7 +42,7 @@ Public routes: /, /privacy, /cookies, /accessibility, /sources, /site-notice. A 
 
 ## Production deployment
 
-Read [DEPLOYMENT.md](DEPLOYMENT.md) for GitHub/Vercel setup, environment variables, Search Console and domain migration. The single fallback origin is https://forkiran.vercel.app; NEXT_PUBLIC_SITE_URL overrides it. Production is index/follow; Preview and local builds are noindex. VERCEL_ENV is authoritative on Vercel. Use SITE_ENV=production only for local/CI release rehearsal.
+Read [DEPLOYMENT.md](DEPLOYMENT.md) for GitHub/Vercel setup, environment variables, Search Console and domain migration. The single fallback origin is https://forkiran.com; NEXT_PUBLIC_SITE_URL overrides it. Production is index/follow; Preview and local builds are noindex. VERCEL_ENV is authoritative on Vercel. Use SITE_ENV=production only for local/CI release rehearsal.
 
 Standard npm run build validates configuration and generated SEO artifacts. npm run build:release additionally requires production mode. CI runs clean installation, audit, lint, typecheck, builds, configuration tests, Chromium regressions and hosting-policy checks. Vercel Git integration handles deployment; dashboard protection/checks must be configured separately.
 

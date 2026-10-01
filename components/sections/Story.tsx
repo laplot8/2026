@@ -48,7 +48,7 @@ export function Story() {
           </article>
           <article className="royal-card liquid-glass">
             <span className="royal-number" aria-hidden="true">02</span>
-            <h3>She’s Good Girl</h3>
+            <h3>She’s a Good Girl</h3>
             <p>Pure-hearted, gentle, and true in everything She does, a rare and beautiful soul.</p>
           </article>
           <article className="royal-card liquid-glass">

@@ -1,5 +1,5 @@
 // The only application fallback origin. Custom domains override it through the environment.
-export const DEFAULT_SITE_URL = "https://forkiran.vercel.app";
+export const DEFAULT_SITE_URL = "https://forkiran.com";
 
 export function deploymentConfig(env = process.env) {
   const url = new URL(env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL);

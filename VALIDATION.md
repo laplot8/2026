@@ -209,7 +209,7 @@ Final validation: ESLint, TypeScript and production build passed. All **25 produ
 
 ### Changes and architecture
 
-- Centralized public HTTPS origin and deployment policy in config/deployment.mjs. Approved fallback is https://forkiran.vercel.app; one NEXT_PUBLIC_SITE_URL override migrates every canonical, social, sitemap/robots and JSON-LD URL. Removed the local localhost override. Public content, metadata wording, Person privacy boundaries and approved editorial copy are preserved.
+- Centralized public HTTPS origin and deployment policy in config/deployment.mjs. Approved fallback is https://forkiran.com; one NEXT_PUBLIC_SITE_URL override migrates every canonical, social, sitemap/robots and JSON-LD URL. Removed the local localhost override. Public content, metadata wording, Person privacy boundaries and approved editorial copy are preserved.
 - Production index/follow and Preview/local noindex/follow are tested in both generated HTML and response headers. Preview sitemap is empty; robots allows reading noindex. VERCEL_ENV overrides local SITE_ENV. Development time simulations remain disabled in every production build.
 - Added environment-based Google verification, CI, deployment guide and artifact-level release assertions. CI performs validation; Vercel Git integration deploys. Branch protection and deployment promotion checks still need dashboard setup.
 - Gated existing Vercel Web Analytics to explicitly enabled Vercel Production. Added DNT/GPC suppression, public-route allowlist and page URL query/fragment filtering. No custom events, app cookies or browser storage. Corrected privacy/cookie descriptions and the inaccurate menu tracking claim; restored nonofficial site notice.

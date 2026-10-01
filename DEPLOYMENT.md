@@ -1,6 +1,6 @@
 # Deploying For Kiran
 
-The repository is prepared for Vercel's Git integration. No deployment, account setup or credentials were created here. Initial public origin: **https://forkiran.vercel.app**. This folder is not yet a Git repository.
+The repository is prepared for Vercel's Git integration. No deployment, account setup or credentials were created here. Initial public origin: **https://forkiran.com**. This folder is not yet a Git repository.
 
 ## Done in code
 
@@ -14,7 +14,7 @@ The repository is prepared for Vercel's Git integration. No deployment, account 
 
 | Variable | Vercel Production | Vercel Preview | Meaning |
 | --- | --- | --- | --- |
-| NEXT_PUBLIC_SITE_URL | https://forkiran.vercel.app | Same canonical production URL | Optional initially due to approved fallback; explicitly set for clarity and domain migration. Never use a generated preview URL. |
+| NEXT_PUBLIC_SITE_URL | https://forkiran.com | Same canonical production URL | Optional initially due to approved fallback; explicitly set for clarity and domain migration. Never use a generated preview URL. |
 | ENABLE_VERCEL_ANALYTICS | true after dashboard enablement, otherwise false | false or unset | Off by default. The flag cannot enable Analytics outside Vercel Production. |
 | GOOGLE_SITE_VERIFICATION | Actual HTML-tag verification content, if needed | Unset | Optional and publicly visible metadata, not a secret. Paste the value, not the whole tag. |
 | SITE_ENV | Do not set | Do not set | Local/CI production rehearsal only; Vercel's automatic environment wins. |
@@ -28,7 +28,7 @@ The repository is prepared for Vercel's Git integration. No deployment, account 
 2. Enable GitHub Actions. Add branch protection/rules requiring **Quality and browser tests**, **Hosting policy (production)** and **Hosting policy (preview)** before merging PRs into main. Disallow routine direct pushes to main.
 3. In Vercel, import that GitHub repository. Use the existing project root, Next.js framework detection, Node **22.x**, production branch **main**, install command `npm ci`, build command `npm run build`, and the framework's default output directory. No vercel.json is needed.
 4. Configure the environment variables above. Keep Production and Preview scopes deliberate. Enable Web Analytics in the project dashboard before setting its production flag to true. This does not enable Speed Insights or custom events.
-5. Set/confirm the project domain `forkiran.vercel.app`. Its availability/ownership is a dashboard requirement; the repository cannot reserve it. If unavailable, choose the actual domain and change NEXT_PUBLIC_SITE_URL before publishing.
+5. Set/confirm the project domain `forkiran.com`. Its availability/ownership is a dashboard requirement; the repository cannot reserve it. If unavailable, choose the actual domain and change NEXT_PUBLIC_SITE_URL before publishing.
 6. Keep deployment protection for Preview environments as appropriate, but ensure the public production site has no authentication challenge or search-blocking firewall rule.
 7. Configure Vercel **Deployment Checks** to require the CI jobs before production promotion if available for the account. Git integration can build concurrently with GitHub CI; the workflow alone does not make Vercel wait. Protected PR merges ensure reviewed commits reach main; Deployment Checks enforce the additional promotion gate. Do not assume strict ordering without that dashboard setup.
 8. Deploy through the Git integration. Feature branch pushes/PRs get Preview deployments; merges to main get Production deployments. Do not also install a second GitHub CLI deployment pipeline.
@@ -45,12 +45,12 @@ The repository is prepared for Vercel's Git integration. No deployment, account 
 
 ## Search Console after deployment
 
-1. Add a **URL-prefix** property for `https://forkiran.vercel.app`. You do not control DNS for the parent vercel.app domain.
+1. Add a **URL-prefix** property for `https://forkiran.com`. You do not control DNS for the parent vercel.app domain.
 2. Choose the HTML-tag method if needed. Copy only the supplied `content` value into `GOOGLE_SITE_VERIFICATION` in Vercel's Production environment.
 3. Redeploy Production; confirm the google-site-verification meta tag appears in initial HTML. No repository edit is needed.
 4. Verify ownership in Search Console. Keep the verification method active afterwards.
-5. Submit `https://forkiran.vercel.app/sitemap.xml` under Sitemaps.
-6. Use URL Inspection for `https://forkiran.vercel.app/`, run the live test and confirm crawling/indexing are allowed.
+5. Submit `https://forkiran.com/sitemap.xml` under Sitemaps.
+6. Use URL Inspection for `https://forkiran.com/`, run the live test and confirm crawling/indexing are allowed.
 7. Request indexing. Review processing status later; neither acceptance of a request nor valid markup guarantees indexing or placement.
 
 ## Future custom domain migration
