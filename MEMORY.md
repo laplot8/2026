@@ -1,6 +1,6 @@
 # Project memory — For Kiran / THIRTEEN
 
-Last reviewed: 30 September 2026. This is the durable design and engineering contract for the existing `2026` project. Read this entire file before changing the experience, then inspect the affected implementation. `README.md` contains setup commands; `VALIDATION.md` records dated evidence. This file explains what to preserve and why. Where implementation changes intentionally, update this document in the same change.
+Last reviewed: 23 September 2026. This is the durable design and engineering contract for the existing `2026` project. Read this entire file before changing the experience, then inspect the affected implementation. `README.md` contains setup commands; `VALIDATION.md` records dated evidence. This file explains what to preserve and why. Where implementation changes intentionally, update this document in the same change.
 
 ## 1. Identity and creative intent
 

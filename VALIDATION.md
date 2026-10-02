@@ -1,4 +1,4 @@
-# Step 1 validation — 27 September 2026
+# Step 1 validation — 20 September 2026
 
 Completed against the production build in this project.
 
@@ -24,7 +24,7 @@ check:release intentionally fails because the current origin is http://localhost
 
 Browser testing used installed Chrome after the downloadable Chromium endpoint timed out. Safari, Firefox, actual mobile hardware and full screen-reader review were not performed. Automated accessibility checks are not a certification. Structured data was parsed and checked locally, not submitted to an external rich-results validator.
 
-## Step 2 validation — 27 September 2026
+## Step 2 validation — 20 September 2026
 
 Completed against the updated production build in the same project.
 
@@ -55,7 +55,7 @@ Safari, Firefox, real mobile thermal/battery behavior and full screen-reader rev
 
 Keep the server-content contract intact during final polish. Supply the real production domain and hosting privacy details before release. Historical weather remains absent until a correct location and sourced observation are available. No sound, trackers, fake portrait, private facts or unnecessary consent banner were introduced.
 
-## Step 3 final quality gate — 27 September 2026
+## Step 3 final quality gate — 20 September 2026
 
 This section supersedes the earlier implementation status; previous sections preserve the audit history.
 
@@ -118,7 +118,7 @@ Reports and visual captures are in test-results/ and may be replaced by the next
 - Safari/Firefox, physical-device thermal/battery behavior and manual assistive-technology review were not performed here. Chrome emulation does not replace those checks.
 - No deployment was performed.
 
-## Three-state time experience — 29 September 2026
+## Three-state time experience — 22 September 2026
 
 Implemented in the same project without replacing the story, metadata or static rendering contract.
 
@@ -163,7 +163,7 @@ The time lock is presentation based on the browser clock, not an authentication 
 See README.md for all preview URLs and test commands. Existing real-domain, hosting/privacy details and physical-device/manual assistive-technology verification requirements still apply. Earlier Lighthouse figures describe the prior build; no new Lighthouse score is claimed for this enhancement.
 
 
-## Celestial refinement and durable project memory — 29 September 2026
+## Celestial refinement and durable project memory — 22 September 2026
 
 ### Visual and architectural changes
 
@@ -189,7 +189,7 @@ The first complete browser run exposed a test-clock race: elapsed real browser-a
 - Final production 320px animation-peak screenshot and settled desktop composition were visually reviewed after the successful build. The entry comparison confirms the brighter head/trail survives the receding content.
 - No dependency or privacy/storage change. Existing real-domain, hosting-policy, cross-browser/physical-device and manual assistive-technology release requirements remain; this pass does not claim those checks were performed.
 
-## Royal essence and editorial SEO refinement — 29 September 2026
+## Royal essence and editorial SEO refinement — 22 September 2026
 
 - Replaced That Day and its two repeated astronomy cards with chapter 03, In her own way. “Princess. Queen. Goddess.” is explicitly framed as poetic language for grace, quiet confidence, warmth and strength, in a simple editorial layout with a fine champagne rule.
 - Kept the date/Sunday and explicit birth statement in Beginning. December Sky is now the single concise astronomy passage; it owns the source link and optional verified-weather component. Removed obsolete card styles and historical-event commentary from Sources, and updated chapter navigation/test identifiers.
@@ -205,7 +205,7 @@ The first browser run passed 24 checks but exposed an existing mock-clock setup 
 Final validation: ESLint, TypeScript and production build passed. All **25 production browser tests passed (1.2 minutes)**, including raw human/Googlebot HTML, one H1, new answer content, single homepage Geminid mention, metadata/schema, no-JavaScript readability, keyboard/axe, mobile/tablet/desktop/landscape, reduced motion, console/hydration and existing clock/animation regressions. No ranking or AI-search inclusion guarantee is made. Existing real-domain/hosting and physical-device/manual assistive-technology release limitations remain unchanged.
 
 
-## Production deployment readiness: 30 September 2026
+## Production deployment readiness: 23 September 2026
 
 ### Changes and architecture
 
