@@ -1,1 +1,1 @@
-export const publicRoutes = ["/", "/privacy", "/cookies", "/accessibility", "/sources", "/site-notice"] as const;
+export const publicRoutes = ["/", "/privacy", "/cookies", "/accessibility", "/sources", "/site-notice", "/kiran-ali"] as const;

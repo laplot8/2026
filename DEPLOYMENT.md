@@ -1,6 +1,6 @@
 # Deploying For Kiran
 
-The repository is prepared for Vercel's Git integration. No deployment, account setup or credentials were created here. Initial public origin: **https://forkiran.com**. This folder is not yet a Git repository.
+The existing Git repository is prepared for Vercel's Git integration. Public origin: **https://forkiran.com**. The selected GitHub target is the existing private repository **laplot8/2026**, configured as remote `laplot8`, with default branch `main`. The separate `origin` remote is retained; do not push to it accidentally. Local validation is not a deployment or a GitHub-hosted CI result.
 
 ## Done in code
 
@@ -8,7 +8,7 @@ The repository is prepared for Vercel's Git integration. No deployment, account 
 - Vercel Production is index/follow. Preview and unclassified/local environments are noindex/follow through metadata and an HTTP X-Robots-Tag; they expose an empty sitemap. Robots permits crawling so crawlers can read noindex. Noindex is not access control: use Vercel Deployment Protection for private previews.
 - Vercel's `VERCEL_ENV` takes priority over local `SITE_ENV`. Development always remains noindex. The browser time simulation remains development-only, including when someone adds preview query parameters to a production-built Preview Deployment.
 - The standard `npm run build` validates configuration before building and checks actual generated HTML, schema, social URLs, robots, sitemap and indexing headers afterwards. `build:release` additionally demands a production environment and is for deliberate local production rehearsals, not Vercel Preview builds.
-- `.github/workflows/ci.yml` validates PRs and pushes to main. The quality job runs npm ci, security audit, config tests, lint, route-aware TypeScript, production build, full Chromium regressions and dev-clock previews. Separate production/preview jobs build and test indexing and Analytics gating. The full suite is short enough to run for every PR; no continue-on-error or deployment credentials are used. npm downloads are cached; Playwright browsers are installed with Linux system dependencies, following its CI guidance. Failure traces/screenshots are retained seven days.
+- `.github/workflows/ci.yml` validates PRs and pushes to main. The quality job runs npm ci, dependency-audit policy and its regression tests, config tests, lint, route-aware TypeScript, production build, full Chromium regressions and dev-clock previews. Separate production/preview jobs build and test indexing and Analytics gating. No continue-on-error or deployment credentials are used. The sole time-limited development-tool advisory exception is documented in SECURITY.md; production findings are not exempt. npm downloads are cached; Playwright browsers are installed with Linux system dependencies, following its CI guidance. Failure traces/screenshots are retained seven days.
 
 ## Environment configuration
 
@@ -24,7 +24,7 @@ The repository is prepared for Vercel's Git integration. No deployment, account 
 
 ## Initial Vercel deployment: manual dashboard steps
 
-1. Initialize Git in this folder, create a GitHub repository and push a `main` branch. Review the staged file list: do not force-add ignored environment files, local artifacts or node_modules.
+1. Review `git status` and `git diff --cached --check` before committing. Do not force-add ignored environment files, local artifacts or node_modules. Push the reviewed commit to the selected existing repository with `git push laplot8 main`. Do not initialize another repository or replace the existing remotes. If branch rules require a PR, use a feature branch and follow those rules instead of bypassing them.
 2. Enable GitHub Actions. Add branch protection/rules requiring **Quality and browser tests**, **Hosting policy (production)** and **Hosting policy (preview)** before merging PRs into main. Disallow routine direct pushes to main.
 3. In Vercel, import that GitHub repository. Use the existing project root, Next.js framework detection, Node **22.x**, production branch **main**, install command `npm ci`, build command `npm run build`, and the framework's default output directory. No vercel.json is needed.
 4. Configure the environment variables above. Keep Production and Preview scopes deliberate. Enable Web Analytics in the project dashboard before setting its production flag to true. This does not enable Speed Insights or custom events.
@@ -35,7 +35,7 @@ The repository is prepared for Vercel's Git integration. No deployment, account 
 
 ## Verify the live release
 
-- Open the production homepage and legal routes, including mobile navigation and the birthday/time-lock experience. Live time follows the absolute Karachi schedule; use local development for simulations.
+- Open the production homepage, `/kiran-ali` and legal routes, including mobile navigation and the birthday/time-lock experience. Live time follows the absolute Karachi schedule; use local development for simulations. Verify `/kiran-ali` returns 200 without a redirect, has its own canonical and readable initial HTML, appears in the existing sitemap, and remains absent from existing page/navigation/footer links.
 - Inspect the **server HTML**: one Kiran Ali H1, visible answer/birth statement, index/follow, canonical on the configured origin, correct social URLs, valid entity graph without extra personal fields.
 - Check `/robots.txt`, `/sitemap.xml`, `/opengraph-image`, `/icon`, `/apple-icon`, `/manifest.webmanifest` and a real 404. Production responses must not carry noindex from Vercel protection or another dashboard setting.
 - Inspect a Preview URL: noindex meta and header, empty sitemap, no Analytics script, no working time-override query. Do not block robots from reading the noindex directive.
@@ -45,12 +45,12 @@ The repository is prepared for Vercel's Git integration. No deployment, account 
 
 ## Search Console after deployment
 
-1. Add a **URL-prefix** property for `https://forkiran.com`. You do not control DNS for the parent vercel.app domain.
+1. Use the existing verified property for `https://forkiran.com`, or verify a new property using a method appropriate to the domain you control. A URL-prefix property can use the configured HTML-tag method.
 2. Choose the HTML-tag method if needed. Copy only the supplied `content` value into `GOOGLE_SITE_VERIFICATION` in Vercel's Production environment.
 3. Redeploy Production; confirm the google-site-verification meta tag appears in initial HTML. No repository edit is needed.
 4. Verify ownership in Search Console. Keep the verification method active afterwards.
 5. Submit `https://forkiran.com/sitemap.xml` under Sitemaps.
-6. Use URL Inspection for `https://forkiran.com/`, run the live test and confirm crawling/indexing are allowed.
+6. Use URL Inspection for `https://forkiran.com/` and `https://forkiran.com/kiran-ali`, run the live test and confirm crawling/indexing are allowed. The owner must manually inspect the new profile after deployment; no indexing request is implied by repository preparation.
 7. Request indexing. Review processing status later; neither acceptance of a request nor valid markup guarantees indexing or placement.
 
 ## Future custom domain migration
@@ -71,6 +71,8 @@ PowerShell:
 $env:SITE_ENV='production'
 $env:ENABLE_VERCEL_ANALYTICS='false'
 npm ci
+npm run test:dependencies
+npm run audit:dependencies
 npm run test:config
 npm run lint
 npm run typecheck

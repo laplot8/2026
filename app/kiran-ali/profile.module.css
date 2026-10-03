@@ -1,0 +1,41 @@
+.profile {
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.introduction {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: var(--space-4);
+}
+
+.profile h1 {
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  letter-spacing: -.035em;
+}
+
+.profile h2 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.poetic {
+  color: var(--gold);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.4rem, 2.5vw, 1.75rem);
+  line-height: 1.5;
+}
+
+.return {
+  border-top: 1px solid var(--border);
+  margin-top: var(--space-6);
+  padding-top: var(--space-3);
+}
+
+.return a {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 100%;
+}
+
+@media print {
+  .poetic { color: #333; }
+}

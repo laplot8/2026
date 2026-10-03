@@ -11,11 +11,20 @@ Use Node 22 or newer.
 ```sh
 npm ci
 npm run dev
+```
+
+For a production release rehearsal, set `SITE_ENV=production` before building (PowerShell: `$env:SITE_ENV='production'`). Keep `ENABLE_VERCEL_ANALYTICS=false` locally. Then run:
+
+```sh
+npm run test:dependencies
+npm run audit:dependencies
+npm run test:config
 npm run lint
 npm run typecheck
-npm run build
+npm run build:release
 npx playwright install chromium
 npm run test:e2e
+npm run test:preview
 ```
 
 The browser tests start a production server on port 3100. Build first. If using an existing Chrome installation, set PLAYWRIGHT_CHANNEL=chrome (PowerShell: `$env:PLAYWRIGHT_CHANNEL='chrome'`). Test dependencies are development-only and never enter the shipped app.
@@ -38,13 +47,15 @@ Story sequence: opening → beginning → December sky → in her own way → Ki
 - styles/tokens.css: shared design tokens; glass.css: restrained shared surfaces; cinema.css: homepage art direction
 - tests/: production HTML, metadata/schema, no-JS, responsive, timer, privacy, keyboard and axe checks
 
-Public routes: /, /privacy, /cookies, /accessibility, /sources, /site-notice. A branded 404 handles unknown routes. Footer links connect every utility page.
+Public routes: /, /kiran-ali, /privacy, /cookies, /accessibility, /sources, /site-notice. A branded 404 handles unknown routes. Footer links connect the utility pages. `/kiran-ali` is a readable, server-rendered profile; it is intentionally discoverable through the sitemap, search engines and direct URL, without links from existing pages or navigation. It links back to the cinematic homepage and uses the unchanged shared footer.
 
 ## Production deployment
 
 Read [DEPLOYMENT.md](DEPLOYMENT.md) for GitHub/Vercel setup, environment variables, Search Console and domain migration. The single fallback origin is https://forkiran.com; NEXT_PUBLIC_SITE_URL overrides it. Production is index/follow; Preview and local builds are noindex. VERCEL_ENV is authoritative on Vercel. Use SITE_ENV=production only for local/CI release rehearsal.
 
 Standard npm run build validates configuration and generated SEO artifacts. npm run build:release additionally requires production mode. CI runs clean installation, audit, lint, typecheck, builds, configuration tests, Chromium regressions and hosting-policy checks. Vercel Git integration handles deployment; dashboard protection/checks must be configured separately.
+
+`npm run audit:dependencies` checks the registry audit against the lockfile. It blocks high/critical findings except the single temporary, development-only exception documented in [SECURITY.md](SECURITY.md). Audit service errors and expired exceptions fail the check. `.gitattributes` keeps text files in LF form across Windows and Linux; generated files and environment secrets stay ignored.
 
 ## Content and privacy
 

@@ -3,7 +3,7 @@ import { deploymentConfig } from "../config/deployment.mjs";
 const config=deploymentConfig({...process.env,NODE_ENV:"production"});
 
 test("built environment controls indexing, canonical and verification", async ({page,request}) => {
-  for (const route of ["/","/privacy","/cookies","/accessibility","/sources","/site-notice"]) {
+  for (const route of ["/","/privacy","/cookies","/accessibility","/sources","/site-notice","/kiran-ali"]) {
     const response=await page.goto(route);
     const header=response?.headers()["x-robots-tag"];
     expect(header?.includes("noindex") ?? false).toBe(!config.indexable);
@@ -13,7 +13,8 @@ test("built environment controls indexing, canonical and verification", async ({
     await expect(page.locator('meta[name="google-site-verification"]')).toHaveCount(config.googleVerification?1:0);
   }
   const sitemap=await (await request.get("/sitemap.xml")).text();
-  expect((sitemap.match(/<loc>/g)||[]).length).toBe(config.indexable?6:0);
+  expect((sitemap.match(/<loc>/g)||[]).length).toBe(config.indexable?7:0);
+  expect(sitemap.includes(config.url+"/kiran-ali")).toBe(config.indexable);
   const robots=await (await request.get("/robots.txt")).text();
   expect(robots).toContain("Allow: /");
   expect(robots.includes("Sitemap:")).toBe(config.indexable);
@@ -33,6 +34,12 @@ test("analytics bootstrap is production-only and page URLs are minimized", async
       return [fn({type:"pageview",url:location.href}),fn({type:"pageview",url:location.origin+"/private-name"}),fn({type:"event",url:location.href})];
     });
     expect(result).toEqual([{type:"pageview",url:config.url+"/"},null,null]);
+    const profileEvent = await page.evaluate(() => {
+      const entries = window.vaq?.filter(([name]) => name === "beforeSend");
+      const fn = entries?.at(-1)?.[1] as ((event: {type: string; url: string}) => unknown);
+      return fn({type: "pageview", url: location.origin + "/kiran-ali?private=do-not-send#calm-title"});
+    });
+    expect(profileEvent).toEqual({type: "pageview", url: config.url+"/kiran-ali"});
   } else {
     await page.waitForTimeout(250);
     expect(requests).toBe(0);
