@@ -6,7 +6,7 @@ const config = deploymentConfig({ ...process.env, NODE_ENV: "production" });
 const existingRoutes = ["/", "/privacy", "/cookies", "/accessibility", "/sources", "/site-notice"];
 const headings = [
   "Who is Kiran Ali?", "When was Kiran Ali born?", "Her Personality", "Her Inner Beauty",
-  "What She Enjoys", "Her Creative Side", "The Calm She Brings", "What Makes Her Different",
+  "What She Enjoys", "Her Creative Side", "The Calm She Brings", "What Makes Her Unique",
   "In the Language of For Kiran", "About For Kiran",
 ];
 const description = "Learn about Kiran Ali, Her personality, inner beauty, interests, birthday, and the story behind For Kiran.";
